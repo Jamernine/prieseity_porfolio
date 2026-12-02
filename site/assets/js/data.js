@@ -30,16 +30,15 @@ window.SITE = {
       "Video Edit",
       "Art Direction",
       "Branding",
-      "UI/UX & Web",
-      "NFT"
+      "UI/UX & Web"
     ]
   },
   "about": {
     "label": "Based in Ho Chi Minh City",
     "text": "Prieseity is the studio name of an AI films maker — I write, generate and cut short films, brand worlds and product videos, from the first idea to the final frame.",
     "long": [
-      "I work at the meeting point of brand identity and editorial storytelling. Most of my projects begin with a single image — an ouroboros, a cobalt horizon, a lily dissolving into light — and grow into a system that can hold a whole year of content.",
-      "I founded Numen and built it end to end, and I work freelance, project by project, for everyone else. That has meant my own AI series Science of Doom, full AI productions like SANZØ, videos for InVideo and Sui hackathon teams, edits for creators, art direction for an NFT collection, and campaigns for clients in Switzerland and Vietnam. I care about rhythm, restraint and worlds that hold together from frame to frame."
+      "I work where storytelling meets brand identity. Most of my projects begin with a single image — an ouroboros, a cobalt horizon, a lily dissolving into light — and grow into a world that can hold a whole series of films.",
+      "I founded Numen and built it end to end, and I work freelance, project by project, for everyone else. That has meant my own AI series Science of Doom, full AI productions like SANZØ, videos for InVideo and Sui hackathon teams, product films for SaaS teams, and edits for creators and brands. I care about rhythm, restraint and worlds that hold together from frame to frame."
     ]
   },
   "tools": [
@@ -70,6 +69,47 @@ window.SITE = {
     {
       "name": "InVideo",
       "logo": "invideo"
+    },
+    {
+      "name": "Claude",
+      "logo": "claude"
+    },
+    {
+      "name": "ChatGPT",
+      "logo": "chatgpt"
+    },
+    {
+      "name": "Gemini",
+      "logo": "gemini"
+    },
+    {
+      "name": "Grok",
+      "logo": "grok"
+    },
+    {
+      "name": "Higgsfield",
+      "logo": "higgsfield",
+      "ext": "png"
+    },
+    {
+      "name": "Kling",
+      "logo": "kling"
+    },
+    {
+      "name": "Midjourney",
+      "logo": "midjourney"
+    },
+    {
+      "name": "Magnific",
+      "logo": "magnific"
+    },
+    {
+      "name": "Runway",
+      "logo": "runway"
+    },
+    {
+      "name": "ElevenLabs",
+      "logo": "elevenlabs"
     }
   ],
   "stats": [],
@@ -217,9 +257,9 @@ window.SITE = {
       "id": "creators",
       "name": "Video Edit for Creators",
       "note": "Long-form and short-form edits for creators and brands.",
-      "cover": "assets/img/works/goodchat-cover.jpg",
+      "cover": "assets/img/works/creators-cover.jpg",
       "panel": false,
-      "coverPos": "50% 70%"
+      "coverPos": "50% 40%"
     },
     {
       "id": "nft",
@@ -241,9 +281,9 @@ window.SITE = {
       "id": "side",
       "name": "Side Works",
       "note": "Freelance social, animation and design work.",
-      "cover": "assets/img/works/flomo-1.jpg",
+      "cover": "assets/img/works/sc-1.jpg",
       "panel": false,
-      "coverPos": "50% 45%"
+      "coverPos": "50% 50%"
     }
   ],
   "projects": [
@@ -283,12 +323,17 @@ window.SITE = {
       "engagement": "Original series",
       "year": "2026",
       "cover": "assets/img/works/film-watcher-poster.jpg",
+      "coverVideo": "assets/video/film-watcher.mp4",
       "summary": "An interactive-style AI story: the viewer picks who watches over the hero.",
       "body": [
         "Written, generated and cut by me — characters, environments and pacing kept consistent from shot to shot."
       ],
       "gallery": [
-        "assets/img/works/film-watcher-poster.jpg"
+        {
+          "video": "assets/video/film-watcher.mp4",
+          "poster": "assets/img/works/film-watcher-poster.jpg",
+          "noAutoplay": true
+        }
       ]
     },
     {
@@ -301,12 +346,17 @@ window.SITE = {
       "engagement": "Original series",
       "year": "2026",
       "cover": "assets/img/works/film-walt-poster.jpg",
+      "coverVideo": "assets/video/film-walt.mp4",
       "summary": "A zombie short on a moving train, produced end to end with AI.",
       "body": [
         "Written, generated and cut by me — characters, environments and pacing kept consistent from shot to shot."
       ],
       "gallery": [
-        "assets/img/works/film-walt-poster.jpg"
+        {
+          "video": "assets/video/film-walt.mp4",
+          "poster": "assets/img/works/film-walt-poster.jpg",
+          "noAutoplay": true
+        }
       ]
     },
     {
@@ -662,7 +712,8 @@ window.SITE = {
         "assets/img/works/cvpad-nft-7.jpg",
         "assets/img/works/cvpad-nft-8.jpg",
         "assets/img/works/cvpad-nft-9.jpg"
-      ]
+      ],
+      "hidden": true
     },
     {
       "slug": "james",
@@ -735,7 +786,8 @@ window.SITE = {
         "assets/img/works/jitter-1.gif",
         "assets/img/works/jitter-2.gif",
         "assets/img/works/jitter-3.gif"
-      ]
+      ],
+      "hidden": true
     },
     {
       "slug": "agentlauncher",
@@ -762,7 +814,8 @@ window.SITE = {
         "assets/img/works/al-8.jpg",
         "assets/img/works/al-9.jpg",
         "assets/img/works/cvpad-3.jpg"
-      ]
+      ],
+      "hidden": true
     },
     {
       "slug": "cv-alpha",
@@ -787,7 +840,8 @@ window.SITE = {
         "assets/img/works/cva-10.jpg",
         "assets/img/works/cva-8.jpg",
         "assets/img/works/cva-9.jpg"
-      ]
+      ],
+      "hidden": true
     },
     {
       "slug": "flomo",
@@ -818,7 +872,8 @@ window.SITE = {
         "assets/img/works/flomo-5.jpg",
         "assets/img/works/flomo-6.jpg",
         "assets/img/works/flomo-7.jpg"
-      ]
+      ],
+      "hidden": true
     },
     {
       "slug": "sc-studios",

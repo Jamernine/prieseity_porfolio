@@ -3,6 +3,8 @@
    ========================================================================== */
 (function () {
   const S = window.SITE;
+  // `hidden: true` in data.js keeps a project on file but off the site
+  S.projects = S.projects.filter((p) => !p.hidden);
   const page = document.body.dataset.page || 'home';
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -166,7 +168,7 @@
       <section class="section section--tight" id="tools">
         <div class="container tools">
           <span class="label reveal">Tools</span>
-          <div class="logos-row reveal">${S.tools.map((t) => `<span class="logo-mark" title="${esc(t.name)}"><img src="assets/logos/color/${t.logo}.svg" alt="${esc(t.name)}" loading="lazy"></span>`).join('')}</div>
+          <div class="logos-row reveal">${S.tools.map((t) => `<span class="logo-mark" title="${esc(t.name)}"><img src="assets/logos/color/${t.logo}.${t.ext || 'svg'}" alt="${esc(t.name)}" loading="lazy"></span>`).join('')}</div>
         </div>
       </section>
 
@@ -278,7 +280,7 @@
         return `<figure class="reveal wide is-video is-embed"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(g.youtube)}?rel=0" title="${esc(g.title || p.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></figure><a class="yt-link reveal" href="https://youtu.be/${encodeURIComponent(g.youtube)}" target="_blank" rel="noopener">Watch on YouTube ${arrow}</a>`;
       }
       if (typeof g === 'object' && g.video) {
-        return `<figure class="reveal is-video"><video src="${g.video}" poster="${g.poster || ''}" muted loop playsinline ${g.noAutoplay ? '' : 'autoplay'} controls preload="metadata" onloadedmetadata="${wideIf('this.videoWidth', 'this.videoHeight')}"></video>${g.label ? `<figcaption>${esc(g.label)}</figcaption>` : ''}</figure>`;
+        return `<figure class="reveal is-video"><video src="${g.video}" poster="${g.poster || ''}" playsinline ${g.noAutoplay ? '' : 'muted loop autoplay'} controls preload="metadata" onloadedmetadata="${wideIf('this.videoWidth', 'this.videoHeight')}"></video>${g.label ? `<figcaption>${esc(g.label)}</figcaption>` : ''}</figure>`;
       }
       return `<figure class="reveal"><img src="${g}" alt="${esc(p.title)} — image ${k + 1}" loading="lazy" onload="${wideIf('this.naturalWidth', 'this.naturalHeight')}"></figure>`;
     }).join('');
