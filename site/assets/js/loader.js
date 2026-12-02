@@ -34,9 +34,9 @@
   const mx = mid.getContext('2d');
 
   // ---- grid inside the frame ----
-  const PAD_X = W * .06, PAD_Y = H * .14;                 // frame position inside the screen
+  const PAD_X = W * .045, PAD_Y = H * .08;                 // frame position inside the screen
   const FW = W - PAD_X * 2, FH = H - PAD_Y * 2;
-  const CELL = Math.max(3, Math.round(FW / 128));
+  const CELL = Math.max(3, Math.round(FW / 150));
   const COLS = Math.floor(FW / CELL), ROWS = Math.floor(FH / CELL);
   const GX = PAD_X + (FW - COLS * CELL) / 2, GY = PAD_Y + (FH - ROWS * CELL) / 2;
 
@@ -58,63 +58,66 @@
   const stripes = (c, path, width, dash) => { // cut segment bands across a thick stroke
     c.save(); c.globalCompositeOperation = 'destination-out'; c.lineCap = 'butt'; c.lineWidth = width * 1.1; c.setLineDash(dash); c.stroke(path); c.restore();
   };
+  // each stage is drawn in a box 1 unit tall and A units wide (A ≈ .5), uniform scale,
+  // so the forms are tall and fill the frame height like the reference
   const STAGES = [
-    // 1 · curled caterpillar
-    (c) => {
-      const body = new Path2D('M .52 .06 C .44 .25 .36 .45 .38 .62 C .4 .82 .58 .9 .74 .84 C .8 .82 .84 .8 .86 .78');
-      ink(c); c.lineWidth = .2; c.lineCap = 'round'; c.stroke(body);
-      stripes(c, body, .2, [.012, .03]);
-      c.lineWidth = .03; c.beginPath(); c.moveTo(.86, .78); c.quadraticCurveTo(.96, .82, 1, .96); c.moveTo(.84, .8); c.quadraticCurveTo(.92, .9, .9, 1); c.stroke();
-      c.lineWidth = .025; c.beginPath(); c.moveTo(.52, .06); c.quadraticCurveTo(.4, .02, .3, .06); c.stroke();
+    // 1 · caterpillar standing in an L — tall segmented column, foot turning right, small tail
+    (c, A) => {
+      const body = new Path2D(`M ${.3 * A} .02 L ${.3 * A} .74 Q ${.3 * A} .84 ${.46 * A} .84 L ${.78 * A} .84`);
+      ink(c); c.lineWidth = .15; c.lineCap = 'butt'; c.lineJoin = 'round'; c.stroke(body);
+      stripes(c, body, .15, [.014, .022]);
+      ink(c, .9); c.lineWidth = .03; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(.8 * A, .82); c.quadraticCurveTo(.86 * A, .9, .84 * A, .98); c.stroke();
+      ink(c, .55); c.lineWidth = .02; c.beginPath(); c.moveTo(.3 * A, .02); c.lineTo(.3 * A, 0); c.stroke();
     },
-    // 2 · hanging, skin splitting
-    (c) => {
-      ink(c, .95);
-      c.beginPath(); c.moveTo(.42, .02); c.bezierCurveTo(.7, .05, .66, .3, .62, .52); c.bezierCurveTo(.5, .44, .36, .32, .38, .02); c.fill();
-      const top = new Path2D('M .52 .06 C .56 .2 .58 .34 .6 .5'); c.lineWidth = .16; stripes(c, top, .16, [.01, .035]);
-      ink(c, .85); c.lineWidth = .035;
-      c.beginPath(); c.moveTo(.36, .36); c.bezierCurveTo(.26, .6, .3, .95, .5, .96); c.bezierCurveTo(.7, .96, .74, .62, .64, .42); c.stroke();
-      ink(c, .28); c.fill();
+    // 2 · hanging straight down, heavier at the bottom — thread on top
+    (c, A) => {
+      const x = .52 * A;
+      ink(c, .85); c.lineWidth = .02; c.beginPath(); c.moveTo(x, 0); c.lineTo(x, .16); c.stroke();
+      const body = new Path2D(`M ${x} .14 C ${x + .1} .15 ${x + .1} .32 ${x + .095} .55 C ${x + .09} .8 ${x + .08} .96 ${x - .01} .96 C ${x - .13} .96 ${x - .16} .78 ${x - .13} .62 C ${x - .1} .46 ${x - .1} .24 ${x} .14 Z`);
+      ink(c); c.fill(body);
+      stripes(c, new Path2D(`M ${x} .14 L ${x} .98`), .34, [.014, .024]);
     },
-    // 3 · chrysalis
-    (c) => {
-      ink(c, .9); c.lineWidth = .035;
-      c.beginPath(); c.moveTo(.5, .02); c.lineTo(.5, .14); c.stroke();
-      const shell = new Path2D('M .5 .14 C .3 .18 .26 .4 .27 .62 C .28 .86 .38 .96 .52 .96 C .68 .96 .74 .84 .74 .62 C .74 .4 .68 .2 .5 .14 Z');
-      ink(c, .22); c.fill(shell);
-      ink(c, 1); c.stroke(shell);
-      ink(c, .55); c.lineWidth = .02; c.beginPath(); c.moveTo(.3, .38); c.quadraticCurveTo(.5, .44, .72, .36); c.stroke();
+    // 3 · chrysalis — long pointed spindle on a thread
+    (c, A) => {
+      const x = .5 * A;
+      ink(c, .85); c.lineWidth = .02; c.beginPath(); c.moveTo(x, 0); c.lineTo(x, .22); c.stroke();
+      const shell = new Path2D(`M ${x} .2 C ${x + .15} .36 ${x + .15} .72 ${x} .98 C ${x - .15} .72 ${x - .15} .36 ${x} .2 Z`);
+      ink(c); c.fill(shell);
+      stripes(c, new Path2D(`M ${x} .2 L ${x} .98`), .34, [.008, .03]);
     },
-    // 4 · emerging: empty shell above, crumpled wings unfolding below
-    (c) => {
-      ink(c, .9); c.lineWidth = .03;
-      c.beginPath(); c.moveTo(.56, .02); c.lineTo(.56, .1); c.stroke();
-      const shell = new Path2D('M .56 .1 C .4 .12 .36 .3 .4 .5 L .72 .5 C .74 .3 .7 .12 .56 .1 Z');
-      ink(c, .18); c.fill(shell); ink(c, .95); c.stroke(shell);
-      ink(c, 1);
-      c.beginPath(); c.moveTo(.62, .48); c.bezierCurveTo(.9, .5, .86, .8, .62, .78); c.bezierCurveTo(.5, .84, .36, .98, .1, .96); c.bezierCurveTo(.24, .82, .4, .7, .5, .58); c.closePath(); c.fill();
-      const fold = new Path2D('M .2 .92 C .36 .82 .5 .7 .7 .62'); c.lineWidth = .1; stripes(c, fold, .1, [.008, .028]);
+    // 4 · emerging — empty shell on the thread, the new body hanging out diagonally down-left
+    (c, A) => {
+      const x = .66 * A;
+      ink(c, .85); c.lineWidth = .02; c.beginPath(); c.moveTo(x, 0); c.lineTo(x, .14); c.stroke();
+      const shell = new Path2D(`M ${x} .12 C ${x + .08} .2 ${x + .08} .5 ${x + .05} .62 L ${x - .05} .62 C ${x - .08} .5 ${x - .08} .2 ${x} .12 Z`);
+      ink(c, .45); c.fill(shell); ink(c); c.lineWidth = .026; c.stroke(shell);
+      const body = new Path2D(`M ${x} .6 C ${x - .1} .72 ${.3 * A} .84 ${.08 * A} .94`);
+      ink(c); c.lineWidth = .1; c.lineCap = 'round'; c.stroke(body);
+      const wing = new Path2D(`M ${x - .02} .64 C ${.5 * A} .8 ${.2 * A} .98 ${.1 * A} .98 C ${.24 * A} .86 ${.4 * A} .76 ${x - .02} .64 Z`);
+      c.fill(wing);
+      stripes(c, body, .14, [.01, .028]);
     },
-    // 5 · butterfly
-    (c) => {
-      const fore = new Path2D('M .46 .62 C .36 .4 .32 .2 .4 .06 C .62 .1 .86 .2 .98 .3 C .9 .44 .72 .56 .46 .62 Z');
-      const hind = new Path2D('M .46 .62 C .3 .62 .08 .68 .04 .78 C .14 .9 .32 .96 .5 .9 C .52 .8 .5 .7 .46 .62 Z');
-      const back = new Path2D('M .5 .6 C .6 .4 .74 .24 .9 .18 C .98 .32 .92 .5 .62 .64 Z');
-      ink(c, .5); c.fill(back);
-      ink(c, .32); c.fill(fore); c.fill(hind);
-      ink(c, 1); c.lineWidth = .03; c.stroke(fore); c.stroke(hind); c.lineWidth = .02; c.stroke(back);
-      c.lineWidth = .016;                                     // veins
-      [[.42, .1], [.6, .12], [.78, .18], [.92, .28], [.84, .42]].forEach(([x, y]) => { c.beginPath(); c.moveTo(.46, .62); c.quadraticCurveTo((.46 + x) / 2 - .02, (.62 + y) / 2 + .04, x, y); c.stroke(); });
-      [[.08, .74], [.18, .88], [.36, .93]].forEach(([x, y]) => { c.beginPath(); c.moveTo(.46, .62); c.lineTo(x, y); c.stroke(); });
-      c.save(); c.clip(fore); c.lineWidth = .1; c.stroke(fore); c.restore();  // dark wing border
-      c.save(); c.clip(hind); c.lineWidth = .08; c.stroke(hind); c.restore();
-      ink(c, 1); c.lineWidth = .05; c.beginPath(); c.moveTo(.46, .64); c.lineTo(.58, .5); c.stroke(); // body
+    // 5 · butterfly — wings open in an X: tall upper wing, wide right wing, lower wing
+    (c, A) => {
+      const bx = .56 * A, by = .62;
+      const up = new Path2D(`M ${bx} ${by} C ${.34 * A} .5 ${.04 * A} .3 ${.12 * A} .2 C ${.32 * A} .22 ${.5 * A} .42 ${bx} ${by} Z`);
+      const right = new Path2D(`M ${bx} ${by - .02} C ${.72 * A} .5 ${.94 * A} .46 ${1.0 * A} .54 C ${.94 * A} .66 ${.74 * A} .68 ${bx} ${by} Z`);
+      const low = new Path2D(`M ${bx} ${by + .02} C ${.38 * A} .7 ${.1 * A} .78 ${.04 * A} .88 C ${.2 * A} .96 ${.46 * A} .9 ${bx} ${by + .02} Z`);
+      ink(c, .9); [up, right, low].forEach((p) => c.fill(p));
+      ink(c); c.lineWidth = .018; [up, right, low].forEach((p) => c.stroke(p));
+      c.save(); c.globalCompositeOperation = 'destination-out'; c.lineWidth = .012;   // vein gaps
+      [[.16 * A, .24], [.06 * A, .86], [.96 * A, .54]].forEach(([vx, vy]) => { c.beginPath(); c.moveTo(bx, by); c.lineTo(vx, vy); c.stroke(); });
+      c.restore();
+      ink(c); c.lineWidth = .045; c.lineCap = 'round'; c.beginPath(); c.moveTo(bx - .01, by + .06); c.lineTo(bx + .02, by - .08); c.stroke();
+      ink(c, .85); c.lineWidth = .012; c.beginPath(); c.moveTo(bx + .02, by - .08); c.quadraticCurveTo(bx + .04, .4, bx + .02, .32); c.stroke(); // antenna
     }
   ];
   const fields = STAGES.map((draw, s) => {
     o.clearRect(0, 0, COLS, ROWS);
-    const sw = slotW * .94, sh = Math.min(ROWS * .88, slotW * 1.25); o.save(); o.translate(s * slotW + (slotW - sw) / 2, (ROWS - sh) / 2); o.scale(sw, sh);
-    draw(o);
+    const sw = slotW * .9, sh = ROWS * .92;
+    o.save(); o.translate(s * slotW + (slotW - sw) / 2, (ROWS - sh) / 2); o.scale(sh, sh);
+    draw(o, sw / sh);
     o.restore();
     const d = o.getImageData(0, 0, COLS, ROWS).data, f = new Float32Array(COLS * ROWS);
     for (let i = 0; i < f.length; i++) f[i] = d[i * 4 + 3] / 255;

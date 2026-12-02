@@ -299,7 +299,7 @@
       <div class="container"><div class="project-cover reveal">${p.coverStrip ? coverStrip(p.coverStrip, p.title) : `<img src="${p.cover}" alt=""${p.coverPos ? ` style="object-position:${p.coverPos}"` : ''}>`}</div></div>
       <section class="container project-body">
         <span class="label reveal">Overview</span>
-        <div class="copy reveal"><p>${p.summary}</p>${p.body.map((b) => `<p>${b}</p>`).join('')}</div>
+        <div class="copy reveal"><p>${p.summary}</p>${p.body.map((b) => `<p>${b}</p>`).join('')}${has(p.links) ? `<div class="project-links">${p.links.map((l) => `<a class="link-arrow" href="${l.url}" target="_blank" rel="noopener">${esc(l.label)} ${arrow}</a>`).join('')}</div>` : ''}</div>
       </section>
       <section class="container"><div class="gallery">${gallery}</div>
         ${next && next !== p ? `<a class="next-project reveal" href="work.html?slug=${next.slug}">

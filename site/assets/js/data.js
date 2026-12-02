@@ -254,12 +254,36 @@ window.SITE = {
       "panel": true
     },
     {
+      "id": "genesia",
+      "name": "Genesia Orbit",
+      "note": "Social and event design for a venture capital firm.",
+      "cover": "assets/img/works/genesia-cover.jpg",
+      "panel": false,
+      "coverPos": "50% 50%"
+    },
+    {
       "id": "creators",
       "name": "Video Edit for Creators",
       "note": "Long-form and short-form edits for creators and brands.",
       "cover": "assets/img/works/creators-cover.jpg",
       "panel": false,
       "coverPos": "50% 40%"
+    },
+    {
+      "id": "sc",
+      "name": "S.C Studios",
+      "note": "Campaign key visuals for a fashion label.",
+      "cover": "assets/img/works/sc-c3.webp",
+      "panel": false,
+      "coverPos": "50% 38%"
+    },
+    {
+      "id": "goodchat",
+      "name": "Goodchat",
+      "note": "Short-form reels for a conversation card game.",
+      "cover": "assets/img/works/goodchat-logo-cover.jpg",
+      "panel": false,
+      "coverPos": "50% 50%"
     },
     {
       "id": "nft",
@@ -281,7 +305,7 @@ window.SITE = {
       "id": "side",
       "name": "Side Works",
       "note": "Freelance social, animation and design work.",
-      "cover": "assets/img/works/sc-1.jpg",
+      "cover": "assets/img/works/ideolux-1.jpg",
       "panel": false,
       "coverPos": "50% 50%"
     }
@@ -378,6 +402,98 @@ window.SITE = {
         {
           "video": "assets/video/film-softpaws.mp4",
           "poster": "assets/img/works/film-softpaws-poster.jpg",
+          "noAutoplay": true
+        }
+      ]
+    },
+    {
+      "slug": "film-worshipped",
+      "category": "ai-film",
+      "title": "Worshipped or Missed",
+      "discipline": "AI Short Film",
+      "client": "Original",
+      "role": "Story, AI visuals, edit",
+      "engagement": "Original series",
+      "year": "2026",
+      "cover": "assets/img/works/film-worshipped-poster.jpg",
+      "coverVideo": "assets/video/film-worshipped.mp4",
+      "summary": "A girl who wants to become a god meets the many-eyed angel that holds up God’s throne.",
+      "body": [
+        "Written, generated and cut by me — characters, environments and pacing kept consistent from shot to shot."
+      ],
+      "gallery": [
+        {
+          "video": "assets/video/film-worshipped.mp4",
+          "poster": "assets/img/works/film-worshipped-poster.jpg",
+          "noAutoplay": true
+        }
+      ]
+    },
+    {
+      "slug": "film-ophan",
+      "category": "ai-film",
+      "title": "Ophan",
+      "discipline": "AI Short Film",
+      "client": "Original",
+      "role": "Story, AI visuals, edit",
+      "engagement": "Original series",
+      "year": "2026",
+      "cover": "assets/img/works/film-ophan-poster.jpg",
+      "coverVideo": "assets/video/film-ophan.mp4",
+      "summary": "The life of a wheel angel whose eyes never blink — from before light to the last day.",
+      "body": [
+        "Written, generated and cut by me — characters, environments and pacing kept consistent from shot to shot."
+      ],
+      "gallery": [
+        {
+          "video": "assets/video/film-ophan.mp4",
+          "poster": "assets/img/works/film-ophan-poster.jpg",
+          "noAutoplay": true
+        }
+      ]
+    },
+    {
+      "slug": "film-missing",
+      "category": "ai-film",
+      "title": "The Missing Piece — Ep. 1",
+      "discipline": "AI Short Film",
+      "client": "Original",
+      "role": "Story, AI visuals, edit",
+      "engagement": "Original series",
+      "year": "2026",
+      "cover": "assets/img/works/film-missing-poster.jpg",
+      "coverVideo": "assets/video/film-missing.mp4",
+      "summary": "On a red planet that has just lost its second moon, a flower-headed stranger explains what the farm is for.",
+      "body": [
+        "Written, generated and cut by me — characters, environments and pacing kept consistent from shot to shot."
+      ],
+      "gallery": [
+        {
+          "video": "assets/video/film-missing.mp4",
+          "poster": "assets/img/works/film-missing-poster.jpg",
+          "noAutoplay": true
+        }
+      ]
+    },
+    {
+      "slug": "film-vesper",
+      "category": "ai-film",
+      "title": "Vesper Deep — Ep. 1",
+      "discipline": "AI Short Film",
+      "client": "Original",
+      "role": "Story, AI visuals, edit",
+      "engagement": "Original series",
+      "year": "2026",
+      "cover": "assets/img/works/film-vesper-poster.jpg",
+      "coverVideo": "assets/video/film-vesper.mp4",
+      "summary": "3,812 metres down, something hits the pod — and whatever is out there is running.",
+      "body": [
+        "Written, generated and cut by me — characters, environments and pacing kept consistent from shot to shot."
+      ],
+      "gallery": [
+        {
+          "video": "assets/video/film-vesper.mp4",
+          "poster": "assets/img/works/film-vesper-poster.jpg",
           "noAutoplay": true
         }
       ]
@@ -665,13 +781,13 @@ window.SITE = {
     },
     {
       "slug": "goodchat",
-      "category": "creators",
+      "category": "goodchat",
       "title": "Goodchat",
       "discipline": "Short-form Product Reels",
       "client": "Goodchat",
       "role": "Editing, captions",
       "year": "2026",
-      "cover": "assets/img/works/goodchat-2-poster.jpg",
+      "cover": "assets/img/works/goodchat-logo-cover.jpg",
       "coverVideo": "assets/video/goodchat.mp4",
       "summary": "Short UGC-style reels for a conversation card game — real moments, real questions.",
       "body": [
@@ -683,7 +799,40 @@ window.SITE = {
           "video": "assets/video/goodchat.mp4",
           "poster": "assets/img/works/goodchat-2-poster.jpg"
         },
-        "assets/img/works/goodchat-cover.jpg"
+        "assets/img/works/goodchat-cover.jpg",
+        "assets/img/works/goodchat-logo-cover.jpg"
+      ],
+      "featured": true,
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/goodchat.cards/"
+        }
+      ]
+    },
+    {
+      "slug": "genesia-orbit",
+      "category": "genesia",
+      "featured": true,
+      "title": "Genesia Orbit",
+      "discipline": "LinkedIn Carousel & Event Visual",
+      "client": "Genesia Ventures",
+      "role": "Layout, visual design",
+      "year": "2026",
+      "cover": "assets/img/works/genesia-cover.jpg",
+      "coverPos": "50% 50%",
+      "summary": "A LinkedIn carousel announcing Genesia Ventures’ $113M Fund IV, and the key visual for an Orbit Workshop in Ho Chi Minh City.",
+      "body": [
+        "The Fund IV carousel walks through the story in five slides — the announcement, the numbers, the investment philosophy, a word from the founder and a call to founders — in the firm’s cobalt, with frosted panels to keep each point readable.",
+        "The Orbit Workshop poster applies the same system to an event: speakers in hexagon frames, date and venue in pill tags, and a QR code to register."
+      ],
+      "gallery": [
+        "assets/img/works/genesia-workshop.jpg",
+        "assets/img/works/genesia-li1.jpg",
+        "assets/img/works/genesia-li2.jpg",
+        "assets/img/works/genesia-li3.jpg",
+        "assets/img/works/genesia-li4.jpg",
+        "assets/img/works/genesia-li5.jpg"
       ]
     },
     {
@@ -877,20 +1026,29 @@ window.SITE = {
     },
     {
       "slug": "sc-studios",
-      "category": "side",
+      "category": "sc",
       "title": "S.C Studios",
-      "discipline": "Seasonal Campaign & Lookbook",
+      "discipline": "Campaign Key Visuals & Social",
       "client": "S.C Studios",
       "role": "Concept, visual design",
       "year": "2026",
-      "cover": "assets/img/works/sc-1.jpg",
-      "summary": "New Year and Lunar New Year greetings for a fashion label — ribbon numerals, leather texture and letterpress cards.",
+      "cover": "assets/img/works/sc-c3.webp",
+      "summary": "Season after season of campaign visuals for a Vietnamese fashion label — web banners, stories, invitations and holiday greetings.",
       "body": [
-        "Two moods for one season. The New Year piece draws 2026 as a single flowing ribbon over deep red leather; the Lunar New Year cards feel like a printed letter tied with a bow.",
-        "Both were designed as feed posts and stories, with type sized to stay legible on a phone.",
-        "The label’s Pre-fall 2026 lookbook continues the red: “Modern Allure” portraits on a single saturated backdrop."
+        "Each collection got its own mood while the S.C Studios wordmark stayed constant: quiet studio light for Pre-fall and AW23, a blue-hour beach for Resort’24, saturated pink for the SS24 silk line.",
+        "For Áo Dài’24 “Sắc Xuân Sang” I made two directions — a calm studio still life and a loud retro Sài Gòn collage — plus silk-skirt edits, a private-sale invitation and New Year greetings.",
+        "Every piece was sized for web banners, feed posts and stories, with type that stays legible on a phone."
       ],
       "gallery": [
+        "assets/img/works/sc-c1.webp",
+        "assets/img/works/sc-c2.webp",
+        "assets/img/works/sc-c3.webp",
+        "assets/img/works/sc-c4.webp",
+        "assets/img/works/sc-c5.webp",
+        "assets/img/works/sc-c6.webp",
+        "assets/img/works/sc-c7.webp",
+        "assets/img/works/sc-c8.webp",
+        "assets/img/works/sc-c9.webp",
         "assets/img/works/sc-1.jpg",
         "assets/img/works/sc-2.jpg",
         "assets/img/works/sc-3.jpg",
@@ -898,6 +1056,14 @@ window.SITE = {
         "assets/img/works/sc-prefall-title.webp",
         "assets/img/works/sc-allure-title.webp",
         "assets/img/works/sc-back.webp"
+      ],
+      "featured": true,
+      "coverPos": "50% 38%",
+      "links": [
+        {
+          "label": "Facebook",
+          "url": "https://www.facebook.com/scstudiosvn"
+        }
       ]
     },
     {
