@@ -509,13 +509,20 @@ window.SITE = {
       "role": "Founder · branding, social, UI/UX, content creation, full-stack build",
       "engagement": "Founder",
       "year": "2026",
-      "cover": "assets/img/identity-1.jpg",
+      "cover": "assets/img/works/numen-web-00.jpg",
       "summary": "The brand I founded — and built end to end: the ouroboros mark, social campaigns, the menu, content and the website, design to code.",
       "body": [
         "Numen is my own brand. It needed a symbol that could feel ancient and digital at once: a serpent swallowing its tail, wrapped around an open eye that radiates fine lines like light leaking through a lens.",
         "As founder I run everything around it — multi-chapter carousels (Twelve Nidānas, Cycle), a monthly astrology series, a bilingual menu, content creation, and the website, from UX and UI to the full-stack build."
       ],
       "gallery": [
+        "assets/img/works/numen-web-01.jpg",
+        "assets/img/works/numen-web-06.jpg",
+        "assets/img/works/numen-web-08.jpg",
+        "assets/img/works/numen-web-15.jpg",
+        "assets/img/works/numen-web-26.jpg",
+        "assets/img/works/numen-web-33.jpg",
+        "assets/img/works/numen-web-35.jpg",
         "assets/img/identity-1.jpg",
         "assets/img/nidanas-1.jpg",
         "assets/img/cycle-1.jpg",
@@ -524,6 +531,12 @@ window.SITE = {
         "assets/img/nidanas-3.jpg",
         "assets/img/cycle-6.jpg",
         "assets/img/menu-1.jpg"
+      ],
+      "links": [
+        {
+          "label": "Visit the website",
+          "url": "https://numen-inner-path.base44.app/"
+        }
       ]
     },
     {
