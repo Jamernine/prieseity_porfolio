@@ -516,13 +516,7 @@ window.SITE = {
         "As founder I run everything around it — multi-chapter carousels (Twelve Nidānas, Cycle), a monthly astrology series, a bilingual menu, content creation, and the website, from UX and UI to the full-stack build."
       ],
       "gallery": [
-        "assets/img/works/numen-web-01.jpg",
         "assets/img/works/numen-web-06.jpg",
-        "assets/img/works/numen-web-08.jpg",
-        "assets/img/works/numen-web-15.jpg",
-        "assets/img/works/numen-web-26.jpg",
-        "assets/img/works/numen-web-33.jpg",
-        "assets/img/works/numen-web-35.jpg",
         "assets/img/identity-1.jpg",
         "assets/img/nidanas-1.jpg",
         "assets/img/cycle-1.jpg",
