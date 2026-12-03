@@ -280,7 +280,10 @@
         return `<figure class="reveal wide is-video is-embed"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(g.youtube)}?rel=0" title="${esc(g.title || p.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></figure><a class="yt-link reveal" href="https://youtu.be/${encodeURIComponent(g.youtube)}" target="_blank" rel="noopener">Watch on YouTube ${arrow}</a>`;
       }
       if (typeof g === 'object' && g.video) {
-        return `<figure class="reveal is-video"><video src="${g.video}" poster="${g.poster || ''}" playsinline ${g.noAutoplay ? '' : 'muted loop autoplay'} controls preload="metadata" onloadedmetadata="${wideIf('this.videoWidth', 'this.videoHeight')}"></video>${g.label ? `<figcaption>${esc(g.label)}</figcaption>` : ''}</figure>`;
+        if (g.noAutoplay) {   // a film: its own row, centred, plays on arrival
+          return `<figure class="reveal is-video is-film"><video src="${g.video}" poster="${g.poster || ''}" playsinline data-autoplay controls preload="auto"></video>${g.label ? `<figcaption>${esc(g.label)}</figcaption>` : ''}</figure>`;
+        }
+        return `<figure class="reveal is-video"><video src="${g.video}" poster="${g.poster || ''}" playsinline muted loop autoplay controls preload="metadata" onloadedmetadata="${wideIf('this.videoWidth', 'this.videoHeight')}"></video>${g.label ? `<figcaption>${esc(g.label)}</figcaption>` : ''}</figure>`;
       }
       return `<figure class="reveal"><img src="${g}" alt="${esc(p.title)} — image ${k + 1}" loading="lazy" onload="${wideIf('this.naturalWidth', 'this.naturalHeight')}"></figure>`;
     }).join('');
@@ -447,6 +450,12 @@
       drift();
     }
   }
+
+  // films start on their own: with sound when the browser allows it, otherwise muted (the viewer can unmute)
+  $$('video[data-autoplay]').forEach((v) => {
+    v.muted = false;
+    v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+  });
 
   // cover video on hover
   if (finePointer && !reduceMotion) {
