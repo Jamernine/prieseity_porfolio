@@ -7,7 +7,7 @@ window.SITE = {
   "name": "Prieseity",
   "role": "AI Films Maker",
   "location": "Ho Chi Minh City, Vietnam",
-  "email": "prieseityinwork@gmail.com",
+  "email": "lyrahuynh.work@gmail.com",
   "phone": "",
   "website": "Prieseity",
   "instagram": "prieseity",
@@ -250,14 +250,15 @@ window.SITE = {
       "id": "saas",
       "name": "Videos & SaaS Marketing",
       "note": "Product films, explainers and launch videos for software and Web3 teams.",
-      "cover": "assets/img/works/memwal-cover.webp",
-      "panel": true
+      "cover": "assets/img/works/memwal-cutout.png",
+      "panel": true,
+      "artShape": "big"
     },
     {
       "id": "genesia",
       "name": "Genesia Orbit",
       "note": "Social and event design for a venture capital firm.",
-      "cover": "assets/img/works/genesia-cover.jpg",
+      "cover": "assets/img/works/genesia-logo-cover.jpg",
       "panel": false,
       "coverPos": "50% 50%"
     },
@@ -265,9 +266,9 @@ window.SITE = {
       "id": "creators",
       "name": "Video Edit for Creators",
       "note": "Long-form and short-form edits for creators and brands.",
-      "cover": "assets/img/works/creators-cover.jpg",
+      "cover": "assets/img/works/kan-logo-cover.jpg",
       "panel": false,
-      "coverPos": "50% 40%"
+      "coverPos": "50% 50%"
     },
     {
       "id": "sc",
@@ -575,7 +576,7 @@ window.SITE = {
       "client": "InVideo",
       "role": "AI video, edit",
       "year": "2026",
-      "cover": "assets/img/works/invideo-poster.jpg",
+      "cover": "assets/img/works/invideo-cover.jpg",
       "coverVideo": "assets/video/invideo.mp4",
       "summary": "A fashion lookbook made with AI for InVideo — one doorway, six outfits, cut on the beat.",
       "body": [
@@ -587,18 +588,7 @@ window.SITE = {
           "video": "assets/video/invideo.mp4",
           "poster": "assets/img/works/invideo-poster.jpg"
         }
-      ],
-      "coverStrip": {
-        "video": "assets/video/invideo.mp4",
-        "times": [
-          1.8,
-          4.4,
-          7.1,
-          8.8,
-          10.6,
-          14.2
-        ]
-      }
+      ]
     },
     {
       "slug": "sui-hackathon",
@@ -622,7 +612,8 @@ window.SITE = {
         },
         "assets/img/works/memwal-2.jpg",
         "assets/img/works/memwal-4.jpg"
-      ]
+      ],
+      "hidden": true
     },
     {
       "slug": "dieps",
