@@ -362,52 +362,6 @@ window.SITE = {
       ]
     },
     {
-      "slug": "film-ai-drama-1",
-      "category": "ai-film",
-      "title": "AI Drama — Story 1",
-      "discipline": "AI Drama Short",
-      "client": "Original",
-      "role": "Story, AI visuals, edit",
-      "engagement": "AI drama series",
-      "year": "2026",
-      "cover": "assets/img/works/film-ai-drama-1-poster.jpg",
-      "coverVideo": "assets/video/film-ai-drama-1.mp4",
-      "summary": "A short drama: dumped for being poor, he comes back years later with the house, the car and a new life.",
-      "body": [
-        "Written, generated and cut by me in the short-drama format — the same faces, wardrobe and locations held across every shot, with Vietnamese subtitles for social."
-      ],
-      "gallery": [
-        {
-          "video": "assets/video/film-ai-drama-1.mp4",
-          "poster": "assets/img/works/film-ai-drama-1-poster.jpg",
-          "noAutoplay": true
-        }
-      ]
-    },
-    {
-      "slug": "film-ai-drama-2",
-      "category": "ai-film",
-      "title": "AI Drama — Story 2",
-      "discipline": "AI Drama Short",
-      "client": "Original",
-      "role": "Story, AI visuals, edit",
-      "engagement": "AI drama series",
-      "year": "2026",
-      "cover": "assets/img/works/film-ai-drama-2-poster.jpg",
-      "coverVideo": "assets/video/film-ai-drama-2.mp4",
-      "summary": "A short drama: turned away at the door of a luxury hotel, he returns in a red supercar and leaves them speechless.",
-      "body": [
-        "Written, generated and cut by me in the short-drama format — the same faces, wardrobe and locations held across every shot, with Vietnamese subtitles for social."
-      ],
-      "gallery": [
-        {
-          "video": "assets/video/film-ai-drama-2.mp4",
-          "poster": "assets/img/works/film-ai-drama-2-poster.jpg",
-          "noAutoplay": true
-        }
-      ]
-    },
-    {
       "slug": "film-watcher",
       "category": "ai-film",
       "title": "Choose a Watcher — Ep. 1",
