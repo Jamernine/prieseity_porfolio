@@ -339,6 +339,29 @@ window.SITE = {
       ]
     },
     {
+      "slug": "film-narrow-door",
+      "category": "ai-film",
+      "title": "Narrow Door — Figma Weave Challenge",
+      "discipline": "AI Short Film",
+      "client": "Figma Weave challenge",
+      "role": "Story, AI visuals, edit",
+      "engagement": "Challenge entry",
+      "year": "2026",
+      "cover": "assets/img/works/film-narrow-door-poster.jpg",
+      "coverVideo": "assets/video/film-narrow-door.mp4",
+      "summary": "A claymation-style AI short made for the Figma Weave challenge — a boy under the table, a clay friend and a father at his desk.",
+      "body": [
+        "Written, generated and cut by me — a hand-made clay look kept consistent from shot to shot, from the tabletop close-ups to the wide room."
+      ],
+      "gallery": [
+        {
+          "video": "assets/video/film-narrow-door.mp4",
+          "poster": "assets/img/works/film-narrow-door-poster.jpg",
+          "noAutoplay": true
+        }
+      ]
+    },
+    {
       "slug": "film-watcher",
       "category": "ai-film",
       "title": "Choose a Watcher — Ep. 1",
