@@ -744,12 +744,7 @@ window.SITE = {
         {
           "youtube": "1qbD4JWf900",
           "title": "Tina — Sui"
-        },
-        "assets/img/works/tina-scene-3.jpg",
-        "assets/img/works/tina-scene-5.jpg",
-        "assets/img/works/tina-scene-7.jpg",
-        "assets/img/works/tina-scene-12.jpg",
-        "assets/img/works/deepbook-scene.jpg"
+        }
       ],
       "engagement": "Collab · Hackathon"
     },
