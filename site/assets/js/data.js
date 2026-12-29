@@ -757,46 +757,26 @@ window.SITE = {
       "slug": "kan-dental",
       "category": "creators",
       "title": "KAN DENTAL",
-      "discipline": "Long-form & Short-form Video Edit",
+      "discipline": "Short-form Video Edit",
       "client": "KAN DENTAL",
       "role": "Editing, motion graphics, captions",
       "year": "2026",
-      "cover": "assets/img/works/kan-qa-3-poster.jpg",
-      "summary": "Clinic content for KAN DENTAL — numbered long-form Q&A explainers with Dr. Kan, and short patient stories.",
+      "cover": "assets/img/works/kan-dental-cover.jpg",
+      "summary": "Short-form clinic content for KAN DENTAL — vertical explainers where Dr. Kan answers one dental question per clip.",
       "body": [
-        "For KAN DENTAL I edit two kinds of video: numbered Q&A explainers where Dr. Kan answers one question per clip, and patient stories that walk through a treatment from consultation to result.",
-        "Everything follows the clinic’s template — Dr. Kan’s voice, clear captions, tooth close-ups and before/after moments placed where they land hardest."
+        "For KAN DENTAL I edit vertical explainers: Dr. Kan answers one question per clip, from fillings that decay again to why baby teeth still need treatment.",
+        "Everything follows the clinic’s look — Dr. Kan’s voice, bold keyword captions, and dental footage, X-rays and graphics placed where they explain the point."
       ],
       "gallery": [
         {
-          "video": "assets/video/kan-qa-3.mp4",
-          "poster": "assets/img/works/kan-qa-3-poster.jpg",
-          "label": "Long-form — Q&A 14"
+          "video": "assets/video/kan-clip-38.mp4",
+          "poster": "assets/img/works/kan-clip-38-poster.jpg",
+          "label": "Clip 38 — Decayed baby teeth"
         },
         {
-          "video": "assets/video/kan-qa-1.mp4",
-          "poster": "assets/img/works/kan-qa-1-poster.jpg",
-          "label": "Long-form — Q&A 16"
-        },
-        {
-          "video": "assets/video/kan-qa-4.mp4",
-          "poster": "assets/img/works/kan-qa-4-poster.jpg",
-          "label": "Long-form — Q&A 19"
-        },
-        {
-          "video": "assets/video/kan-qa-2.mp4",
-          "poster": "assets/img/works/kan-qa-2-poster.jpg",
-          "label": "Long-form — Q&A 21"
-        },
-        {
-          "video": "assets/video/kandental.mp4",
-          "poster": "assets/img/works/kan-1-poster.jpg",
-          "label": "Short-form — patient story"
-        },
-        {
-          "video": "assets/video/kan-short-1.mp4",
-          "poster": "assets/img/works/kan-short-1-poster.jpg",
-          "label": "Short-form — patient story"
+          "video": "assets/video/kan-clip-36.mp4",
+          "poster": "assets/img/works/kan-clip-36-poster.jpg",
+          "label": "Clip 36 — Decay after a filling"
         }
       ]
     },
